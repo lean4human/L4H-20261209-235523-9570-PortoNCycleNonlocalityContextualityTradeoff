@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-235523-9570-PortoNCycleNonlocalityContextualityTradeoff",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 3$ be an integer. Consider the bipartite generalized Bell scenario in which Alice has two incompatible binary measurements and Bob has $n$ binary measurements $B_0,\\ldots,B_{n-1}$ with contexts $\\{B_i,B_{i+1}\\}$, with indices read modulo $n$.\n\nFor every normalized affine generalized Bell inequality $S_{\\mathrm{GBell}}$ on joint behaviors, every normalized affine noncontextuality inequality $S_{\\mathrm{NC}}$ on Bob’s behaviors, and every joint nonsignaling and nondisturbing (NSND) behavior $p$, prove that\n$$\nS_{\\mathrm{GBell}}(p)+S_{\\mathrm{NC}}(p^B)\\le 1,\n$$\nwhere $p^B$ is Bob’s marginal.",
+          "title": "Porto et al.’s conjecture on the Bell nonlocality and Kochen–Specker contextuality trade-off for binary cycles",
+          "value": "The bound limits the sum of the normalized violations of generalized Bell and local noncontextuality inequalities for every binary cycle under nonsignaling and nondisturbance. It extends the paper’s vertex-enumeration result to all cycle lengths."
+        },
+        "zh": {
+          "statement": "取整数 $n\\ge 3$。考虑一个双体广义 Bell 场景。Alice 有两种互不相容的二值测量，Bob 有 $n$ 种二值测量 $B_0,\\ldots,B_{n-1}$，其测量语境为 $\\{B_i,B_{i+1}\\}$，指标按模 $n$ 计算。\n\n对联合行为的任意归一化仿射广义 Bell 不等式 $S_{\\mathrm{GBell}}$、Bob 行为的任意归一化仿射非语境性不等式 $S_{\\mathrm{NC}}$，以及每个满足无信号和无扰动条件（NSND）的联合行为 $p$，证明\n$$\nS_{\\mathrm{GBell}}(p)+S_{\\mathrm{NC}}(p^B)\\le 1,\n$$\n其中 $p^B$ 是 Bob 的边缘行为。",
+          "title": "Porto 等人的二值环上 Bell 非局域性与 Kochen–Specker 语境性权衡猜想",
+          "value": "该上界适用于任意环长，并在无信号和无扰动条件下限制广义 Bell 不等式与 Bob 局部非语境性不等式的归一化违反值之和。它把论文通过顶点枚举得到的结果推广到所有二值环。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lucas E. A. Porto",
+          "Gabriel Ruffolo",
+          "Rafael Rabelo",
+          "Marcelo Terra Cunha",
+          "Paweł Kurzyński"
+        ],
+        "locator": "arXiv:2405.02964v2, §5.1, Conjecture 1, PDF p. 12, referring to equation (12) in §3, PDF p. 9. The binary two-setting scenario is specified in §2.3, PDF p. 7.",
+        "path": "README.md",
+        "prior_credit": "The paper’s authors prove equation (12) for n = 3, 4, 5 in Result 1 and Appendix A, and pose the all-cycle claim as Conjecture 1. TrureTuring proves the all-cycle claim in NCycleNonlocalityContextualityTradeoff.result at revision b253d330cf4d798996da941c53ba792e34f46e40.",
+        "revision": "2302624d8f41934be73a9a14cbea406cfac31be0",
+        "sha256": "e5984c04e67c886bf6c6be12fcc48ff76ea5416bce04cd4dc0a138b0170df865"
+      },
+      "state": "preparing",
+      "target_digest": "2476c4e056f45008ac2382cb06f0dd7aeb2bc8774dac050bcd4eca560cfec46f"
+    }
+  }
 }
