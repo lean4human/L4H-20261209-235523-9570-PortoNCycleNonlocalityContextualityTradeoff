@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 3 all three distinct pairs are contexts. The last context wraps to measurement zero through finRotate.",
+      "clause": "binary-cycle",
+      "conclusion": "The trade-off concerns the joint table and Bob’s local marginal in that same two-setting binary experiment.",
+      "definitions": "The real joint table has three Bool outcome coordinates. Bob’s table has two, ordered by i and finRotate n i.",
+      "dependencies": "Mathlib provides Fin and its cyclic successor. Relabeling the paper’s ±1 outcomes as Bool preserves every sum.",
+      "hypotheses": "Section 2.3 fixes two incompatible dichotomic Alice settings. Separate Alice settings encode the compatibility restriction.",
+      "nonvacuity": "Fin 2 has two settings and Bool has two outcomes. At every allowed n the all-zero-outcome point mass gives an NSND table.",
+      "quantifiers": "The target takes every natural n with 3 ≤ n and uses x in Fin 2 and i in Fin n throughout.",
+      "scope_and_credit": "Porto et al. specify the scenario in §2.3, p. 7, and extend Bob’s cycle length in §5.1, p. 12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 the overlaps cover every distinct pair. At longer lengths the Alice marginal equality also compares disjoint contexts. It follows for overlapping contexts by summing the overlap equation.",
+      "clause": "joint-nsnd",
+      "conclusion": "The equalities, nonnegativity and unit mass identify the admissible joint tables on which the bound is asserted.",
+      "definitions": "The first equality retains Alice’s a and Bob’s shared c. The second sums over Alice’s a. The third sums over the two Bob outcomes.",
+      "dependencies": "The finite sums over Bool specialize §2.2 equations (5a)–(5c) with the ordered contexts in §2.3.",
+      "hypotheses": "The shared outcome c is second at i and first at i+1. The two signaling equalities fix the receiving party’s setting or context.",
+      "nonvacuity": "The product of a deterministic Alice response and a global deterministic Bob assignment has unit mass in each context and gives all three equalities.",
+      "quantifiers": "Positivity ranges over all entries and normalization over each setting and context. Each consistency equation has its own universal indices.",
+      "scope_and_credit": "The NSND constraints come from Porto et al., pp. 5–7, and describe admissibility directly in the space of probability tables.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Setting zero belongs to Fin 2 for every allowed n. The marginal keeps the two Bob outcomes in their original order.",
+      "clause": "bob-marginal",
+      "conclusion": "The contextuality value is computed on the Bob marginal of the same p used to compute the Bell value.",
+      "definitions": "NCycleBobMarginal implements p^B by summing the joint table over the Alice outcome coordinate.",
+      "dependencies": "The Bob marginal uses NCycleIsNSND for independence from x. Summing its overlap equation over a gives Bob’s overlap equation.",
+      "hypotheses": "The second NSND equality makes settings zero and one give the same marginal distribution in each context.",
+      "nonvacuity": "A deterministic product yields Bob’s corresponding deterministic context table after summation over Alice.",
+      "quantifiers": "For every i and ordered pair b,c the marginal sums over both Alice outcomes at setting zero.",
+      "scope_and_credit": "Porto et al. use contextuality for Bob’s marginal experiment in §2.2, p. 6, and follow that convention in equation (12).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every distinct cycle overlap has one shared measurement, including the wraparound. Disjoint contexts agree on the empty overlap by unit mass.",
+      "clause": "local-response-tables",
+      "conclusion": "These predicates give the allowed factors of each product in the generalized-local set used for the Bell normalization.",
+      "definitions": "NCycleIsStochastic and NCycleIsND give nonnegative normalized tables, with the shared-marginal equation for Bob.",
+      "dependencies": "The finite sums use Bool and the cyclic successor finRotate. The source uses equation (1) and equation (7).",
+      "hypotheses": "Bob’s hidden response can be any nondisturbing table. Its shared-marginal equation specializes equation (1) to the adjacent contexts.",
+      "nonvacuity": "For every allowed n a deterministic response at each Alice setting and the all-false Bob assignment give valid factors.",
+      "quantifiers": "For every x the Alice response is stochastic. For every i the Bob response is normalized, and for every i,c the shared-outcome identity holds.",
+      "scope_and_credit": "Porto et al. adopt generalized locality on p. 6, where Bob’s hidden response can exhibit contextuality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single product is a convex combination with weight one. The response conditions include n = 3 and the wraparound.",
+      "clause": "generalized-local",
+      "conclusion": "The Bell affine functional must be nonpositive on this generalized-local subset of the joint behavior space.",
+      "definitions": "NCycleProduct multiplies α x a and r i b c. The real convex hull of these products gives the hidden-variable mixture of equation (7).",
+      "dependencies": "NCycleProduct and convexHull over ℝ encode the factors and the nonnegative weights of total mass one in equation (7).",
+      "hypotheses": "Each hidden-variable component requires a stochastic Alice factor and a nondisturbing Bob factor.",
+      "nonvacuity": "The deterministic all-false product belongs to the generating set and therefore to its convex hull at every allowed n.",
+      "quantifiers": "Each generator has some stochastic Alice response and some ND Bob table. The convex hull allows finite mixtures over those choices.",
+      "scope_and_credit": "Porto et al. adopt this definition in §2.2, p. 6, for the generalized Bell inequalities used in the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The assignment covers both endpoints in the last context. Its value at each measurement is consistent across adjacent contexts.",
+      "clause": "bob-noncontextual",
+      "conclusion": "The resulting real convex hull is exactly the Bob set on which the contextuality affine functional must be nonpositive.",
+      "definitions": "NCycleDeterministic returns one on the ordered pair prescribed by s and zero on the other outcome pairs.",
+      "dependencies": "Set.range and convexHull encode the convex hull of deterministic assignments following equation (2), p. 4.",
+      "hypotheses": "The same assignment gives a measurement’s outcome in all contexts containing it, as determinism and nondisturbance require.",
+      "nonvacuity": "The all-false assignment yields a concrete generator of the noncontextual set for each allowed n.",
+      "quantifiers": "A generator uses one assignment s from Fin n to Bool. The set includes all convex combinations of such generators.",
+      "scope_and_credit": "Porto et al. describe the deterministic characterization in §2.1. Section 2.2 applies contextuality to Bob’s own marginal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequalities include zero and one. The maximizing witness can differ from the joint table to which the trade-off is applied.",
+      "clause": "bell-normalization",
+      "conclusion": "The theorem applies to every such f and evaluates it at the joint NSND table under consideration.",
+      "definitions": "The pair f consists of a real linear map on joint tables and a real offset. Their sum evaluates the Bell score.",
+      "dependencies": "The linear map, offset, NSND and generalized-local predicates encode the domains and scale in the §3 normalization.",
+      "hypotheses": "NCycleIsNormalizedBell enforces the two upper bounds and the separate attainment witness in the p. 9 normalization.",
+      "nonvacuity": "Appendix A records nonlocal NSND vertices for n = 3, 4, 5. Appendix E describes NSND Bell violations for larger cycles.",
+      "quantifiers": "Every generalized-local p has value at most zero. Every NSND p has value at most one, and some NSND p has value exactly one.",
+      "scope_and_credit": "The normalization is Porto et al.’s on p. 9. The target quantifies over all affine inequalities meeting it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The maximizing witnesses for the two functionals are separate. Inequalities at zero and one include equality.",
+      "clause": "contextuality-normalization",
+      "conclusion": "The contribution to the bound is the contextuality value at the marginal of the same joint behavior as the Bell value.",
+      "definitions": "The pair t is a real linear map on Bob tables plus a real offset. Its value on a joint input is evaluated through the marginal.",
+      "dependencies": "The predicate depends on NCycleIsNoncontextual, NCycleIsNSND and NCycleBobMarginal to implement the p. 9 normalization.",
+      "hypotheses": "The normalization uses attainable NSND Bob marginals. Each ND Bob table can occur as such a marginal by taking its product with deterministic Alice.",
+      "nonvacuity": "Odd-sign cycle correlations give contextual ND tables as in §5.1 and Appendix E. These extend to NSND joint tables with deterministic Alice.",
+      "quantifiers": "Every noncontextual Bob table has value at most zero. Every NSND Bob marginal has value at most one, and some attains one.",
+      "scope_and_credit": "Porto et al. give the normalization rule in §3, with its local contextuality domain specified in §2.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower boundary n = 3 and all larger cycle lengths are included. Equality satisfies the asserted upper bound.",
+      "clause": "trade-off",
+      "conclusion": "The sum is at most one. The weak upper bound preserves the direction and constant of equation (12).",
+      "definitions": "The sum consists of f.1 p + f.2 and t.1 (NCycleBobMarginal p) + t.2, both valued in ℝ.",
+      "dependencies": "Target.lean imports Mathlib and defines the scenario predicates. Solution.lean separately imports the pinned TrureTuring theorem.",
+      "hypotheses": "The final implication uses the cycle length bound, the two normalization predicates and joint NSND admissibility.",
+      "nonvacuity": "Deterministic products are NSND for each permitted n. Each normalization predicate separately requires an attainment witness.",
+      "quantifiers": "The order is every natural n with n ≥ 3, every normalized affine functional pair, and every joint NSND table p.",
+      "scope_and_credit": "Porto et al. prove n = 3, 4, 5 in Result 1 and Appendix A and pose the all-cycle bound in Conjecture 1. TrureTuring proves the all-cycle claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e36c4a32f1d6ab01cb4f4c360e18b4b2d11188209c1a5d74261afbb79d5691f0",
+  "repository": "lean4human/L4H-20261209-235523-9570-PortoNCycleNonlocalityContextualityTradeoff",
+  "reviewer_operation": "site-review-piasB0EWoWQxkyCOovpBFd3su3reNOP7FBZnEkbi3U8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The nine clauses cover the frozen proposition and its displayed assumptions, including the binary cyclic experiment, positivity and unit mass, all NSND equalities, Bob’s marginal, both response domains, both convex hulls, both affine normalization and attainment conditions, and the universal sum bound. The source is §§2.1–2.3, §3 equation (12) and §5.1 Conjecture 1. The paper proves the cases n = 3, 4, 5 in Result 1 and Appendix A. The cited TrureTuring declaration proves the all-cycle statement.",
+  "source_digest": "e5984c04e67c886bf6c6be12fcc48ff76ea5416bce04cd4dc0a138b0170df865",
+  "target_id": "proposition"
+}

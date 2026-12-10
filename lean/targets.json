@@ -24,6 +24,30 @@
           "value": "该上界适用于任意环长，并在无信号和无扰动条件下限制广义 Bell 不等式与 Bob 局部非语境性不等式的归一化违反值之和。它把论文通过顶点枚举得到的结果推广到所有二值环。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 3 there are three two-element contexts. The indexing wraps at n−1. Every shared-outcome identity and the weak upper bound use the same conventions at the boundary.",
+        "correspondence": {
+          "conclusion": "The Bell value at the joint input and the contextuality value at its Bob marginal sum to at most one.",
+          "correspondence": "Read the Bob marginal at setting zero by nonsignaling. Equations (1), (2), (5a)–(5c) and (7) specialize to the cycle. Section 3 gives the normalization and equation (12).",
+          "definitions": "The table coordinates encode cyclic ordered contexts and binary outcomes. Generalized locality is the convex hull of products with an ND Bob factor. Bob noncontextuality is the convex hull of global deterministic assignments.",
+          "hypotheses": "The inputs are n ≥ 3, two real affine functionals with their respective classical upper bounds zero and attained NSND upper bounds one, and a joint probability table satisfying nondisturbance and both nonsignaling directions.",
+          "reviewer": "site-review-piasB0EWoWQxkyCOovpBFd3su3reNOP7FBZnEkbi3U8",
+          "scope": "The target follows the two-setting model of §2.3 and extends Result 1 in Bob’s cycle length. Appendix F uses a separate multiple-setting scenario for the chained inequality.",
+          "source_statement": "ArXiv:2405.02964v2, §5.1, Conjecture 1, PDF p. 12, refers to §3 equation (12), p. 9. Section 2.3, p. 7, specifies the binary two-setting scenario."
+        },
+        "dependencies": "Mathlib provides finite sums, finRotate, convexHull and linear maps. Source definitions are in §§2.1–2.3 and the normalization is in §3. The proof candidate imports the separately pinned TrureTuring result.",
+        "domains": "The cycle length is a natural number at least three. Alice’s setting is in Fin 2, Bob’s context is in Fin n, outcomes are Boolean, and probabilities, weights and functional values are real.",
+        "evidence": {
+          "audit_sha256": "364ec72065f3351204e8a057d6dbe270597e20bdf450cc670f859c90d217bfdf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e36c4a32f1d6ab01cb4f4c360e18b4b2d11188209c1a5d74261afbb79d5691f0"
+        },
+        "nonvacuity": "Deterministic products give joint NSND behaviors for each allowed n. The normalization predicates pair their upper bounds with explicit attainment witnesses, separately for each functional.",
+        "preparer": "site-publication-2302624d8f41934be73a9a14cbea406cfac31be0",
+        "reviewer": "site-review-piasB0EWoWQxkyCOovpBFd3su3reNOP7FBZnEkbi3U8",
+        "source_sha256": "e5984c04e67c886bf6c6be12fcc48ff76ea5416bce04cd4dc0a138b0170df865",
+        "target_digest": "2476c4e056f45008ac2382cb06f0dd7aeb2bc8774dac050bcd4eca560cfec46f"
+      },
       "source": {
         "authors": [
           "Lucas E. A. Porto",
@@ -38,7 +62,7 @@
         "revision": "2302624d8f41934be73a9a14cbea406cfac31be0",
         "sha256": "e5984c04e67c886bf6c6be12fcc48ff76ea5416bce04cd4dc0a138b0170df865"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2476c4e056f45008ac2382cb06f0dd7aeb2bc8774dac050bcd4eca560cfec46f"
     }
   }
